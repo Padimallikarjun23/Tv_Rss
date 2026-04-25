@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Live TV</title>
+  <style>
+    body {
+      background: black;
+      color: white;
+      text-align: center;
+      font-family: Arial;
+    }
+    video {
+      width: 90%;
+      margin-top: 20px;
+      border: 2px solid #444;
+    }
+    button {
+      padding: 10px;
+      margin: 5px;
+      background: red;
+      color: white;
+      border: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>Live Channels</h2>
+
+<button onclick="play('http://formulatv.biz/live/9680723188/kyft6ks0g7gr7uw0xio6/277160.ts')">Channel 1</button>
+<button onclick="play('http://formulatv.biz/live/9680723188/kyft6ks0g7gr7uw0xio6/277160.ts')">Channel 2</button>
+
+<br>
+
+<video id="video" controls autoplay></video>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+<script>
+function play(url) {
+  var video = document.getElementById('video');
+
+  if (Hls.isSupported()) {
+    var hls = new Hls();
+    hls.loadSource(url);
+    hls.attachMedia(video);
+  }
+}
+</script>
+
+</body>
+</html>
